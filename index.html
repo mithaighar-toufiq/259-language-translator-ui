@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>259 Language Translator UI - AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="logo" aria-hidden="true">
+    <svg viewBox="0 0 64 64" width="56" height="56"><rect x="2" y="2" width="60" height="60" rx="10" fill="#0d3b3e"/><path d="M14 22 h24 M26 14 v6 c0 8 -6 14 -12 17 M18 26 c3 6 9 11 16 13" fill="none" stroke="#f4f1e6" stroke-width="3.5" stroke-linecap="round"/><path d="M38 44 L46 28 L54 44 M41.5 38 h9" fill="none" stroke="#e07856" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+  <div>
+    <p class="kicker">Project 259 - AI</p>
+    <h1>Language Translator UI</h1>
+    <p class="sub">Translate common words and phrases between English, Hindi, Urdu and Telugu, all in Roman script, using a small dictionary built into this page.</p>
+  </div>
+</header>
+<main>
+  <section class="notice">
+    <strong>Honest label:</strong> this is a limited-vocabulary dictionary demo, not Google Translate and not a cloud LLM. It only knows the words and phrases listed in the vocabulary browser below. Unknown words are marked, never guessed. Hindi, Urdu and Telugu are shown in Roman script only, and word order is not rearranged, so long sentences will read word by word.
+  </section>
+
+  <section class="card">
+    <div class="langBar">
+      <label>From
+        <select id="fromLang">
+          <option value="en" selected>English</option>
+          <option value="hi">Hindi (Roman)</option>
+          <option value="ur">Urdu (Roman)</option>
+          <option value="te">Telugu (Roman)</option>
+        </select>
+      </label>
+      <button type="button" id="btnSwap">Swap languages</button>
+      <label>To
+        <select id="toLang">
+          <option value="en">English</option>
+          <option value="hi" selected>Hindi (Roman)</option>
+          <option value="ur">Urdu (Roman)</option>
+          <option value="te">Telugu (Roman)</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="panes">
+      <div>
+        <label for="inputText">Text to translate</label>
+        <textarea id="inputText" rows="5" placeholder="Type a known word or phrase, for example: thank you very much"></textarea>
+        <p class="muted"><span id="charCount">0</span> characters</p>
+      </div>
+      <div>
+        <label for="outputText">Translation</label>
+        <textarea id="outputText" rows="5" readonly placeholder="Translation appears here"></textarea>
+        <p class="muted" id="coverageMsg">Coverage: -</p>
+      </div>
+    </div>
+
+    <p id="errorMsg" class="error" role="alert"></p>
+    <div class="controls">
+      <button type="button" id="btnTranslate" class="primary">Translate</button>
+      <button type="button" id="btnCopy">Copy translation</button>
+      <button type="button" id="btnFavorite">Save as favorite</button>
+      <button type="button" id="btnClear">Clear</button>
+    </div>
+    <p id="copyMsg" class="muted"></p>
+
+    <h3>Try a known phrase</h3>
+    <div id="exampleChips" class="chips"></div>
+
+    <h3>How it matched</h3>
+    <p class="muted">Phrases are matched before single words, longest first. Unknown words stay marked in the output.</p>
+    <div id="breakdown" class="breakdown"><p class="muted">Nothing translated yet.</p></div>
+  </section>
+
+  <section class="card">
+    <h2>Favorites</h2>
+    <div id="favoritesList"><p class="muted">No favorites yet.</p></div>
+    <h2 class="spaced">History</h2>
+    <div class="row between">
+      <p class="muted">Saved only in this browser (localStorage).</p>
+      <button type="button" id="btnClearHistory">Clear history</button>
+    </div>
+    <div id="historyList"><p class="muted">No history yet.</p></div>
+  </section>
+
+  <section class="card">
+    <div class="row between wrap">
+      <h2>Vocabulary browser</h2>
+      <label>Search <input id="vocabSearch" type="search" placeholder="water, dost, neellu..."></label>
+    </div>
+    <p class="muted" id="vocabCount"></p>
+    <div class="tableWrap">
+      <table>
+        <thead><tr><th>English</th><th>Hindi (Roman)</th><th>Urdu (Roman)</th><th>Telugu (Roman)</th></tr></thead>
+        <tbody id="vocabBody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script>
+</body>
+</html>
